@@ -1,0 +1,247 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-muted);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  min-height: 500px;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.column::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--radius-lg);
+  border: 2px dashed transparent;
+  pointer-events: none;
+  transition: border-color var(--transition-fast);
+  z-index: 0;
+}
+
+.column::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  z-index: 1;
+}
+
+.column:hover::after {
+  opacity: 1;
+}
+
+.column:hover {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+.column--over {
+  background-color: var(--accent-soft);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.column--over::before {
+  border-color: var(--primary);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(123, 44, 191, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(123, 44, 191, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(123, 44, 191, 0);
+  }
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+  z-index: 2;
+}
+
+.column-title-section {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.column-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 0;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  opacity: 0.9;
+}
+
+.column-count {
+  background-color: var(--accent-primary);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-xl);
+  min-width: 24px;
+  text-align: center;
+  line-height: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.column-add-button {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.column-add-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: var(--primary);
+  transition: width 0.4s, height 0.4s;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+.column-add-button:hover {
+  border-color: var(--primary);
+  color: white;
+  transform: var(--button-scale-hover) rotate(90deg);
+}
+
+.column-add-button:hover::before {
+  width: 100%;
+  height: 100%;
+}
+
+.column-add-button:active {
+  transform: var(--button-scale-active) rotate(90deg);
+}
+
+.column-add-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.column-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-height: 200px;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+  position: relative;
+  z-index: 2;
+}
+
+.column-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  padding: var(--spacing-2xl);
+}
+
+.column-empty-text {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.column-empty-subtext {
+  font-size: 0.875rem;
+  margin: 0;
+  opacity: 0.7;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .column {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .column {
+    padding: var(--spacing-lg);
+    min-height: 350px;
+  }
+
+  .column-header {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .column-title {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .column {
+    padding: var(--spacing-md);
+    min-height: 300px;
+  }
+
+  .column-title {
+    font-size: 1rem;
+  }
+
+  .column-count {
+    font-size: 0.6875rem;
+    padding: var(--spacing-xs) var(--spacing-xs);
+  }
+
+  .column-add-button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .column-add-button svg {
+    width: 14px;
+    height: 14px;
+  }
+}

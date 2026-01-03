@@ -1,0 +1,124 @@
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  z-index: -1;
+  border-radius: var(--radius-xl);
+}
+
+.theme-toggle:hover {
+  background-color: var(--accent-soft);
+  transform: var(--button-scale-hover);
+}
+
+.theme-toggle:hover::before {
+  opacity: 0.1;
+}
+
+.theme-toggle:active {
+  transform: var(--button-scale-active);
+}
+
+.theme-toggle-track {
+  width: 56px;
+  height: 28px;
+  background-color: var(--surface-muted);
+  border-radius: 14px;
+  position: relative;
+  transition: all var(--transition-theme);
+  border: 2px solid var(--border-subtle);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle--dark .theme-toggle-track {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle-thumb {
+  width: 20px;
+  height: 20px;
+  background-color: var(--text-strong);
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: all var(--transition-theme);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.theme-toggle--dark .theme-toggle-thumb {
+  background-color: var(--text-on-dark);
+  left: 32px;
+  transform: rotate(180deg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.theme-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--text-on-dark);
+  transition: all var(--transition-theme);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+
+.theme-toggle--light .theme-icon {
+  color: var(--text-strong);
+}
+
+/* Smooth theme transition for entire app */
+* {
+  transition: background-color var(--transition-theme),
+              color var(--transition-theme),
+              border-color var(--transition-theme),
+              box-shadow var(--transition-theme);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .theme-toggle-track {
+    width: 48px;
+    height: 24px;
+  }
+
+  .theme-toggle-thumb {
+    width: 16px;
+    height: 16px;
+    top: 2px;
+    left: 2px;
+  }
+
+  .theme-toggle--dark .theme-toggle-thumb {
+    left: 28px;
+  }
+
+  .theme-icon {
+    width: 10px;
+    height: 10px;
+  }
+}

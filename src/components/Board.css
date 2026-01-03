@@ -1,0 +1,46 @@
+.board {
+  width: 100%;
+}
+
+.board-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-2xl);
+  width: 100%;
+}
+
+/* Responsive design - stack columns on smaller screens */
+@media (max-width: 1024px) {
+  .board-columns {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .board-columns {
+    gap: var(--spacing-lg);
+  }
+}
+
+/* Drag overlay styling */
+.drag-overlay {
+  transform: rotate(5deg) scale(1.05);
+  opacity: 0.95;
+  box-shadow: var(--shadow-modal);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  animation: dragPulse 1s infinite;
+}
+
+@keyframes dragPulse {
+  0% {
+    box-shadow: var(--shadow-modal);
+  }
+  50% {
+    box-shadow: 0 0 0 3px var(--primary), var(--shadow-modal);
+  }
+  100% {
+    box-shadow: var(--shadow-modal);
+  }
+}
